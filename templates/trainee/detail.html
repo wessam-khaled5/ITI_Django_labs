@@ -1,0 +1,10 @@
+{% extends 'parent.html' %}
+
+{% block content %}
+
+<h1>{{ trainee.name }}</h1>
+<p>Age: {{ trainee.age }}</p>
+<p>Email: {{ trainee.email }}</p>
+<p>Course: {{ trainee.course.name }}</p>
+
+{% endblock %}

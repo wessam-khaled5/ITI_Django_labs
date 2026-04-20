@@ -1,0 +1,14 @@
+{% extends 'parent.html' %}
+{% block content %}
+
+<form method="post">
+{% csrf_token %}
+<input type="text" name="name" placeholder="Name">
+<input type="number" name="age">
+<input type="email" name="email">
+<button type="submit">Add</button>
+</form>
+
+{{ error }}
+
+{% endblock %}
