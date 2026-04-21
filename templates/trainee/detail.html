@@ -2,9 +2,19 @@
 
 {% block content %}
 
-<h1>{{ trainee.name }}</h1>
+<h2>Detail Page</h2>
+
+<p>Name: {{ trainee.name }}</p>
 <p>Age: {{ trainee.age }}</p>
 <p>Email: {{ trainee.email }}</p>
 <p>Course: {{ trainee.course.name }}</p>
+
+{% if trainee.image %}
+    <img src="{{ trainee.image.url }}" width="200">
+{% endif %}
+
+<br><br>
+
+<a href="/trainee/">Back</a>
 
 {% endblock %}

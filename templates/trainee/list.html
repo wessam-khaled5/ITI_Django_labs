@@ -1,18 +1,26 @@
 {% extends 'parent.html' %}
+
 {% block content %}
 
-<h1>Trainees</h1>
-<a href="/trainee/add/">Add</a>
+<h2>Trainees List</h2>
 
-<ul>
 {% for t in trainees %}
-    <li>
-        {{ t.name }}
+    <div>
+        <p>Name: {{ t.name }}</p>
+        <p>Email: {{ t.email }}</p>
+
+        {% if t.image %}
+            <img src="{{ t.image.url }}" width="100">
+        {% endif %}
+
+        <br>
+
         <a href="/trainee/detail/{{ t.id }}">Detail</a>
-        <a href="/trainee/update/{{ t.id }}">Edit</a>
+        <a href="/trainee/update/{{ t.id }}">Update</a>
         <a href="/trainee/delete/{{ t.id }}">Delete</a>
-    </li>
+
+        <hr>
+    </div>
 {% endfor %}
-</ul>
 
 {% endblock %}

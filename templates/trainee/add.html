@@ -1,14 +1,13 @@
 {% extends 'parent.html' %}
+
 {% block content %}
 
-<form method="post">
-{% csrf_token %}
-<input type="text" name="name" placeholder="Name">
-<input type="number" name="age">
-<input type="email" name="email">
-<button type="submit">Add</button>
-</form>
+<h2>Add Trainee</h2>
 
-{{ error }}
+<form method="post" enctype="multipart/form-data">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit">Save</button>
+</form>
 
 {% endblock %}
