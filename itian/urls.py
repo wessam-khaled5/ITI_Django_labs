@@ -16,14 +16,16 @@ Including another URLconf
 """
 from django.contrib import admin
 from django.urls import path, include
-
 from django.conf import settings
 from django.conf.urls.static import static
+from .auth_views import api_token_auth
 
 
 urlpatterns = [
     path('admin/', admin.site.urls),
-     path('trainee/', include('trainee.urls')),
-
+    path('trainee/', include('trainee.urls')),
+    path('api/token/', api_token_auth, name='api_token_auth'),
+    path('api/trainee/', include('trainee.api_urls')),
+    path('api/course/', include('course.api_urls')),
 ]
 urlpatterns += static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)
